@@ -45,10 +45,15 @@ const { projects } = Astro.props as Props;
                 >
                     {slides.map((slide, i) => (
                         <swiper-slide>
+                            {/* Only the first slide loads up front; the script fills in src for the active and neighbouring slides. */}
                             {slide.type === "video" ? (
-                                <video src={slide.src} poster={slide.poster} muted loop playsinline preload={i === 0 ? "auto" : "metadata"} aria-label={slide.alt}></video>
+                                i === 0
+                                    ? <video src={slide.src} poster={slide.poster} muted loop playsinline preload="auto" aria-label={slide.alt}></video>
+                                    : <video data-src={slide.src} data-poster={slide.poster} muted loop playsinline preload="none" aria-label={slide.alt}></video>
                             ) : (
-                                <img src={slide.src} alt={slide.alt} loading={i === 0 ? "eager" : "lazy"} />
+                                i === 0
+                                    ? <img src={slide.src} alt={slide.alt} />
+                                    : <img data-src={slide.src} alt={slide.alt} />
                             )}
                         </swiper-slide>
                     ))}
@@ -75,20 +80,30 @@ const { projects } = Astro.props as Props;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     document.querySelectorAll<any>("swiper-container.slideshow").forEach((el) => {
-        const syncVideos = () => {
+        // give a deferred slide its real media URLs
+        const hydrate = (slide: Element) => {
+            const m = slide.querySelector("img[data-src], video[data-src]") as HTMLImageElement | HTMLVideoElement | null;
+            if (!m) return;
+            if (m instanceof HTMLVideoElement && m.dataset.poster) { m.poster = m.dataset.poster; delete m.dataset.poster; }
+            m.src = m.dataset.src!;
+            delete m.dataset.src;
+        };
+        const syncSlides = () => {
             el.querySelectorAll("swiper-slide").forEach((slide: Element) => {
+                const active = slide.classList.contains("swiper-slide-active");
+                // load the active slide and its neighbours (the next one is due in 8 s; the previous one for swiping back)
+                if (active || slide.classList.contains("swiper-slide-next") || slide.classList.contains("swiper-slide-prev")) hydrate(slide);
                 const v = slide.querySelector("video");
                 if (!v) return;
-                const active = slide.classList.contains("swiper-slide-active");
                 if (active && !reduceMotion) { v.play().catch(() => {}); } else { v.pause(); }
             });
         };
         if (reduceMotion) el.setAttribute("autoplay", "false");
         // a tap or click that is not a drag advances to the next slide
         el.addEventListener("swiperclick", () => el.swiper && el.swiper.slideNext());
-        el.addEventListener("swiperslidechangetransitionend", syncVideos);
-        el.addEventListener("swiperinit", syncVideos);
-        if (el.swiper) syncVideos();
+        el.addEventListener("swiperslidechangetransitionend", syncSlides);
+        el.addEventListener("swiperinit", syncSlides);
+        if (el.swiper) syncSlides();
     });
 </script>
 
