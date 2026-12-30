@@ -75,7 +75,7 @@ export const professionalProjects: Project[] = [
     },
     {
         name: 'Japanese Segmenter',
-        years: '', // ✍️ Nathan: when was the segmenter? (client work; not on the résumé)
+        years: '2022',
         description:
             "Japanese text has no spaces, and being confronted by a wall of text can be really intimidating for learners. For my client's product, I used my extensive knowledge of Japanese grammar to write a segmenter that outputs recognizable words. The result is simpler for learners to digest and understand, improving the product experience.",
         img_src: '/assets/portfolio/ja_segmenting.jpg',
@@ -107,7 +107,7 @@ export const professionalProjects: Project[] = [
 export const openSourceProjects: Project[] = [
     {
         name: '3-Up',
-        years: '2026–present',
+        years: '2026–',
         description:
             '3-Up is my WIP SMW level editor written from the ground up in Rust and Dioxus to support blocks, sprites, layer movement, sound/music, and emulator integration.',
         img_src: '/assets/portfolio/3up-logo.webp',
@@ -122,9 +122,68 @@ export const openSourceProjects: Project[] = [
             { type: 'video', src: '/assets/portfolio/3up-valley_of_bowser.mp4', poster: '/assets/portfolio/3up-valley_of_bowser-poster.jpg', alt: 'The Valley of Bowser overworld' },
             { type: 'video', src: '/assets/portfolio/3up-plains.mp4', poster: '/assets/portfolio/3up-plains-poster.jpg', alt: 'Panning across a plains level' },
         ],
-        // ✍️ Nathan: swap repo_note for the repo link once github.com/garfieldnate/3-up is public
+        // TODO: swap repo_note for the repo link once github.com/garfieldnate/3-up is public
         repo: null,
         repo_note: 'Source coming soon'
+    },
+    {
+        name: 'Uniunihan-DB',
+        years: '2020–',
+        description:
+            "This project started as a method for finding classical Chinese cognates, and morphed into a learners' dictionary of Chinese, Japanese, Korean and Vietnamese.",
+        img_src: '/assets/portfolio/ja_chalkboard.jpg',
+        img_alt: 'A chalkboard covered in Japanese vocabulary, mostly kanji',
+        repo: 'https://github.com/garfieldnate/uniunihan-db'
+    },
+    {
+        name: 'Analogical Modeling Weka Plugin',
+        years: '2013–',
+        description:
+            'The state-of-the-art implementation of <a href="https://en.wikipedia.org/wiki/Analogical_modeling">analogical modeling</a>, an exemplar-based machine learning algorithm. Higher-cardinality data is processed in parallel via Java\'s fork/join framework and Monte Carlo simulation.',
+        repo: 'https://github.com/garfieldnate/Weka_AnalogicalModeling',
+        img_src: '/assets/portfolio/weka_am.png',
+        img_alt:
+            'A screenshot showing the output of the analogical modeling plugin in the Weka toolkit'
+    },
+    {
+        name: 'Algorithm::AM',
+        years: '2013–',
+        description:
+            'A Perl library for <a href="https://en.wikipedia.org/wiki/Analogical_modeling">analogical modeling</a>, an exemplar-based machine learning algorithm. I rewrote the Perl code and modernized the C code of AM::Parallel, fixing tricky bugs and adding complete unit test coverage along the way.',
+        repo: 'https://github.com/garfieldnate/Algorithm-AM',
+        img_src: '/assets/portfolio/Analogical_modeling_pointer_network.png',
+        img_alt:
+            'A diagram of pointers between contexts, the central calculation of analogical modeling'
+    },
+    {
+        name: 'Rust Ray Tracer',
+        years: '2020',
+        description:
+            'Following Jamis Buck\'s excellent <a href="http://raytracerchallenge.com/">Ray Tracer Challenge</a>, I wrote a CPU ray tracer with features including soft shadows, texture mapping, and constructive solid geometry.',
+        repo: 'https://github.com/garfieldnate/ray_tracer_challenge',
+        img_src: '/assets/portfolio/ray_tracer_demo.jpg',
+        img_alt:
+            'A render of two shiny marbles, one red and one blue, with a reflection of a square light on their surfaces and their fuzzy shadows receding in the background'
+    },
+    {
+        name: 'Tree::BK',
+        years: '2014',
+        description:
+            'Perl module implementing a Burkhard-Keller, or BK tree, a structure for efficiently performing fuzzy searches in a large collection of strings.',
+        repo: 'https://github.com/garfieldnate/p5-Tree-BK',
+        img_src: '/assets/portfolio/BK_tree.png',
+        img_alt:
+            'A diagram of a BK tree containing the words wit, with, whit, white, side, wind, sink and lisp'
+    },
+    {
+        name: 'LeXiTron Mac',
+        years: '2018',
+        description:
+            'A distribution of the Thai Government\'s <a href="https://lexitron.nectec.or.th/">LEXiTRON</a> Thai/English dictionary for use on Macintosh computers (three-finger click, dictionary.app, etc.).',
+        repo: 'https://github.com/garfieldnate/Lexitron-Mac',
+        img_src: '/assets/portfolio/LEXiTRON_Mac.png',
+        img_alt:
+            '"Apple" spelled in Thai, with one of the letters replaced with the Apple logo'
     },
     {
         name: 'Kengdic',
@@ -135,64 +194,5 @@ export const openSourceProjects: Project[] = [
         img_alt:
             "1850's painting of petite burgeoisie Korean men gathering with papers and writing utensils.",
         repo: 'https://github.com/garfieldnate/kengdic'
-    },
-    {
-        name: 'Uniunihan-DB',
-        years: '2020–present',
-        description:
-            "This project started as a method for finding classical Chinese cognates, and morphed into a learners' dictionary of Chinese, Japanese, Korean and Vietnamese.",
-        img_src: '/assets/portfolio/ja_chalkboard.jpg',
-        img_alt: 'A chalkboard covered in Japanese vocabulary, mostly kanji',
-        repo: 'https://github.com/garfieldnate/uniunihan-db'
-    },
-    {
-        name: 'Analogical Modeling Weka Plugin',
-        years: '2013–2025',
-        description:
-            'The state-of-the-art implementation of <a href="https://en.wikipedia.org/wiki/Analogical_modeling">analogical modeling</a>, an exemplar-based machine learning algorithm. Higher-cardinality data is processed in parallel via Java\'s fork/join framework and Monte Carlo simulation.',
-        repo: 'https://github.com/garfieldnate/Weka_AnalogicalModeling',
-        img_src: '/assets/portfolio/weka_am.png',
-        img_alt:
-            'A screenshot showing the output of the analogical modeling plugin in the Weka toolkit'
-    },
-    {
-        name: 'Algorithm::AM',
-        years: '2013–2024',
-        description:
-            'A Perl library for <a href="https://en.wikipedia.org/wiki/Analogical_modeling">analogical modeling</a>, an exemplar-based machine learning algorithm. I rewrote the Perl code and modernized the C code of AM::Parallel, fixing tricky bugs and adding complete unit test coverage along the way.',
-        repo: 'https://github.com/garfieldnate/Algorithm-AM',
-        img_src: '/assets/portfolio/Analogical_modeling_pointer_network.png',
-        img_alt:
-            'A diagram of pointers between contexts, the central calculation of analogical modeling'
-    },
-    {
-        name: 'Rust Ray Tracer',
-        years: '2020–2022',
-        description:
-            'Following Jamis Buck\'s excellent <a href="http://raytracerchallenge.com/">Ray Tracer Challenge</a>, I wrote a CPU ray tracer with features including soft shadows, texture mapping, and constructive solid geometry.',
-        repo: 'https://github.com/garfieldnate/ray_tracer_challenge',
-        img_src: '/assets/portfolio/ray_tracer_demo.jpg',
-        img_alt:
-            'A render of two shiny marbles, one red and one blue, with a reflection of a square light on their surfaces and their fuzzy shadows receding in the background'
-    },
-    {
-        name: 'Tree::BK',
-        years: '2014–2015',
-        description:
-            'Perl module implementing a Burkhard-Keller, or BK tree, a structure for efficiently performing fuzzy searches in a large collection of strings.',
-        repo: 'https://github.com/garfieldnate/p5-Tree-BK',
-        img_src: '/assets/portfolio/BK_tree.png',
-        img_alt:
-            'A diagram of a BK tree containing the words wit, with, whit, white, side, wind, sink and lisp'
-    },
-    {
-        name: 'LeXiTron Mac',
-        years: '2018–2022',
-        description:
-            'A distribution of the Thai Government\'s <a href="https://lexitron.nectec.or.th/">LEXiTRON</a> Thai/English dictionary for use on Macintosh computers (three-finger click, dictionary.app, etc.).',
-        repo: 'https://github.com/garfieldnate/Lexitron-Mac',
-        img_src: '/assets/portfolio/LEXiTRON_Mac.png',
-        img_alt:
-            '"Apple" spelled in Thai, with one of the letters replaced with the Apple logo'
     }
 ]
