@@ -2,44 +2,95 @@
 // A two-column layout with images on the left and descriptions on the right
 // For small screens, we collapse both columns into a single column
 // Standard image size is 400 x 300 px, but it's okay to deviate a bit on the height
+// A project with `slides` gets a slideshow instead of a single image: dots at the
+// bottom, slow auto-advance, muted looping video for 'video' slides.
 import { Picture } from "astro-imagetools/components";
-import { getTranslation, SupportedLang } from "../languages";
 import { Project } from "../pages/portfolio/projects";
 
 export interface Props {
     projects: Project[]
-    lang: SupportedLang
 };
 
-const {
-    projects,
-    lang
-} = Astro.props as Props;
+const { projects } = Astro.props as Props;
 ---
 
 <div class="portfolio">
     {projects.map(({
     img_src,
     img_alt,
+    slides,
+    portrait,
     name,
+    years,
     description,
     license,
     copyright,
-    repo }) => (
-    <h4 class="small-only">{name}</h4>
+    repo,
+    repo_note }) => (
+    <h4 class="small-only">{name}{!!years && <span class="years">{years}</span>}</h4>
     <div class="column">
         <figure>
-            <Picture src={img_src} alt={getTranslation(img_alt, lang)} width={400} />
+            {slides && slides.length ? (
+                <swiper-container
+                    class:list={["slideshow", { portrait }]}
+                    aria-label={`${name} screenshots`}
+                    autoplay-delay="8000"
+                    autoplay-pause-on-mouse-enter="true"
+                    autoplay-disable-on-interaction="false"
+                    pagination="true"
+                    pagination-clickable="true"
+                    loop="true"
+                    grab-cursor="true"
+                    speed="500"
+                >
+                    {slides.map((slide, i) => (
+                        <swiper-slide>
+                            {slide.type === "video" ? (
+                                <video src={slide.src} poster={slide.poster} muted loop playsinline preload={i === 0 ? "auto" : "metadata"} aria-label={slide.alt}></video>
+                            ) : (
+                                <img src={slide.src} alt={slide.alt} loading={i === 0 ? "eager" : "lazy"} />
+                            )}
+                        </swiper-slide>
+                    ))}
+                </swiper-container>
+            ) : (
+                <Picture src={img_src} alt={img_alt} width={400} />
+            )}
             {!!license && (<footer>©️{copyright}, <span set:html={license}/></footer>)}
         </figure>
     </div>
     <div class="column">
-        <h4 class="big-only">{name}</h4>
-        <p class="desc" set:html={getTranslation(description, lang)}></p>
+        <h4 class="big-only">{name}{!!years && <span class="years">{years}</span>}</h4>
+        <p class="desc" set:html={description}></p>
         {!!repo && (<a href={repo} class="repo">View Source</a>)}
+        {!repo && !!repo_note && (<span class="repo note">{repo_note}</span>)}
     </div>
     ))}
 </div>
+
+<script>
+    import { register } from "swiper/element/bundle";
+    register();
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    document.querySelectorAll<any>("swiper-container.slideshow").forEach((el) => {
+        const syncVideos = () => {
+            el.querySelectorAll("swiper-slide").forEach((slide: Element) => {
+                const v = slide.querySelector("video");
+                if (!v) return;
+                const active = slide.classList.contains("swiper-slide-active");
+                if (active && !reduceMotion) { v.play().catch(() => {}); } else { v.pause(); }
+            });
+        };
+        if (reduceMotion) el.setAttribute("autoplay", "false");
+        // a tap or click that is not a drag advances to the next slide
+        el.addEventListener("swiperclick", () => el.swiper && el.swiper.slideNext());
+        el.addEventListener("swiperslidechangetransitionend", syncVideos);
+        el.addEventListener("swiperinit", syncVideos);
+        if (el.swiper) syncVideos();
+    });
+</script>
 
 <style>
     .portfolio {
@@ -84,5 +135,58 @@ const {
         color: rgb(75,85,99);
         text-align: center;
         margin-top: 1em;
+    }
+
+    .years {
+        margin-left: .6em;
+        font-size: .8em;
+        font-weight: 400;
+        color: rgb(107,114,128);
+        white-space: nowrap;
+    }
+
+    .repo.note {
+        color: rgb(107,114,128);
+        font-style: italic;
+    }
+
+    /* slideshow (Swiper web component). The host carries the size; slides fill it. */
+    .column {
+        min-width: 0; /* keep a wide slide row from blowing out the grid column */
+    }
+
+    swiper-container.slideshow {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        aspect-ratio: 3 / 2;
+        border-radius: 4px;
+        overflow: hidden;
+        background: #111;
+        --swiper-pagination-bottom: 6px;
+        --swiper-pagination-bullet-size: 10px;
+        --swiper-pagination-bullet-horizontal-gap: 5px;
+        --swiper-pagination-bullet-inactive-color: #fff;
+        --swiper-pagination-bullet-inactive-opacity: .55;
+        --swiper-pagination-color: var(--theme-accent, #f97316);
+    }
+
+    swiper-container.slideshow.portrait {
+        max-width: 240px;
+        margin: 0 auto;
+        aspect-ratio: 9 / 19.5;
+        background: transparent;
+    }
+
+    swiper-container.slideshow swiper-slide {
+        height: 100%;
+    }
+
+    swiper-container.slideshow img,
+    swiper-container.slideshow video {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
     }
 </style>

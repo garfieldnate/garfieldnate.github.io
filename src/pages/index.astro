@@ -1,0 +1,87 @@
+---
+import Base from "../layouts/Base.astro";
+import Portfolio from "../components/Portfolio.astro";
+import { title, description } from "../config";
+import { openSourceProjects, professionalProjects } from "./portfolio/projects";
+
+const email = "nathan.g.glenn@gmail.com";
+
+---
+
+<Base content={{ title, description }}>
+    <p>
+        Hi, I'm Nathan. I'm an applied ML/NLP engineer. I love working on
+        products that have a big impact or push the frontiers of what's
+        possible.
+    </p>
+
+    <p>
+        I currently work at
+        <a href="https://www.nonsense.com/en">The Nonsense Company, inc.</a>,
+        where we're creating guided language learning experiences based on
+        Hollywood movies. I've built much of the NLP that powers the app today,
+        from detecting and cutting audio at word boundaries to parsing and
+        explaining constructions and even creating customized ASR models to run
+        on the phone and support speaking exercises for 60+ target
+        languages.
+    </p>
+
+    <p>
+        I've also done notifications, app performance measurement and
+        experimentation, and tons of infrastructure and optimization work to
+        support millions of users.
+    </p>
+
+    <p>
+        Prior to Nonsense I worked at the Center for Integrated Cognition as
+        systems engineer, managing the eminent
+        <a href="https://soar.eecs.umich.edu/">Soar</a> cognitive architecture,
+        as well as managing the advertiser auction at
+        <a href="https://www.trivago.com">trivago</a>.
+    </p>
+
+    <p>
+        I'm open to new opportunities, full-time or otherwise. If you think I'd
+        be a fit for your team, get in touch at
+        <a href={`mailto:${email}`}>{email}</a>, or find me on
+        <a href="https://github.com/garfieldnate">GitHub</a> and
+        <a href="https://www.linkedin.com/in/nathanglenn/">LinkedIn</a>.
+    </p>
+
+    <h2 id="what-im-good-at">What I'm good at</h2>
+
+    <ul>
+        <li>
+            <strong>LLMs:</strong> Researching and selecting models, cost
+            optimization, prompt iteration and eval.
+        </li>
+        <li>
+            <strong>Applied NLP for CALL:</strong> transliteration,
+            tokenization, localization and performant speech evaluation models.
+        </li>
+        <li>
+            <strong>Quality Control:</strong> feature flags, A/B tests,
+            continuous model eval and update and supporting workflows.
+        </li>
+        <li>
+            <strong>Flexibility:</strong> I've shipped in a wide variety of
+            programming languages and frameworks including TypeScript, Python,
+            Java, C++, Perl and Rust. I've shipped new projects and also
+            maintained and improved 40+-year-old legacy code.
+        </li>
+    </ul>
+
+    <h2 id="portfolio">Portfolio</h2>
+
+    <h3 id="professional-projects">Professional Projects</h3>
+
+    <Portfolio projects={professionalProjects} />
+
+    <br />
+
+    <h3 id="open-source">Open Source</h3>
+
+    <br />
+
+    <Portfolio projects={openSourceProjects} />
+</Base>

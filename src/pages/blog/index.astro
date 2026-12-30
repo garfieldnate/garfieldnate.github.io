@@ -4,13 +4,12 @@ import Footer from "../../components/Footer.astro";
 import Header from "../../components/Header/Header.astro";
 import BlogPostPreview from "../../components/BlogPostPreview.astro";
 
-import {title, description as descriptions, DEFAULT_LANGUAGE} from "../../config";
+import { title, description } from "../../config";
 import { organizePosts } from "./util";
 
 // Use Astro.glob to fetch all posts with associated frontmatter
 const unsortedPosts = await Astro.glob("./{posts,links}/**/*.mdx");
 const posts = organizePosts(unsortedPosts);
-const description = descriptions[DEFAULT_LANGUAGE];
 ---
 
 <html lang="en">
@@ -19,7 +18,7 @@ const description = descriptions[DEFAULT_LANGUAGE];
     </head>
 
     <body>
-        <Header lang={DEFAULT_LANGUAGE} multilingual={false}/>
+        <Header />
         <div class="wrapper">
             <main class="content">
                 <section class="intro">
